@@ -4,6 +4,12 @@
 
 A browser control panel for CNC machines running [FluidNC](https://github.com/bdring/FluidNC) on an ESP32. No install on the machine: open the page, type the controller's IP and connect.
 
+![Dashboard: live position, jog, spindle and telemetry](docs/screenshots/dashboard.webp)
+
+![Console with live status reports and macros](docs/screenshots/console.webp)
+
+<sub>Screenshots of the real app with a simulated FluidNC controller (demo data).</sub>
+
 - Live machine and work position (X, Y, Z), feed and spindle, over the FluidNC WebSocket
 - Jog, home ($H), cycle start and feed hold, G-code file upload, and a G-code terminal
 - Saved machines and IP cameras, with a live camera feed beside the controls
