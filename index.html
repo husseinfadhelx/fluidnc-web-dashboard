@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HS-CNC by HS-Core</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Immersive Background -->
+    <div class="bg-layer">
+        <div class="bg-gradient-orb orb-primary"></div>
+        <div class="bg-gradient-orb orb-secondary"></div>
+        <div class="bg-noise"></div>
+    </div>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel-heavy">
+            <div class="brand">
+                <img src="/logo.svg" class="brand-icon" alt="HS-CNC Logo">
+                <div class="brand-text">
+                    <span class="brand-name">HS-CNC</span>
+                    <span class="brand-sub">BY HS-CORE</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <button class="nav-item active" data-view="view-dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-view="view-console">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    <span>Console & Macros</span>
+                </button>
+                <button class="nav-item" data-view="view-jobs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>Job Manager</span>
+                </button>
+                <button class="nav-item" data-view="view-network">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+                <span>Network</span>
+            </button>
+            <button class="nav-item" data-view="view-camera">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                    <span>Camera</span>
+                </button>
+                <button class="nav-item" data-view="view-settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </button>
+            </div>
+            <div class="sidebar-footer">
+                <!-- Saved Devices -->
+                <div class="saved-devices-header" id="savedDevicesToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Saved Devices</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="saved-devices-list" id="savedDevicesList"></div>
+
+                <div class="connection-ui" id="connectionUI">
+                    <input type="text" class="glass-input ip-input" id="wsIpInput" placeholder="192.168.x.x" value="" autocomplete="off" spellcheck="false" data-form-type="other">
+                    <button class="btn btn-solid btn-small" id="btnConnectWs">Connect</button>
+                </div>
+                <div style="display:flex; gap:6px; margin-top:6px;">
+                    <button class="btn btn-outline btn-small" id="btnSaveDevice" style="flex:1; font-size:11px;">💾 Save</button>
+                    <button class="btn btn-outline btn-small" id="btnDisconnect" style="flex:1; font-size:11px;">⏏ Disc.</button>
+                </div>
+                <div class="connection-status">
+                    <div class="status-dot disconnected" id="connectionDot"></div>
+                    <span id="connectionText">Disconnected</span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <!-- Topbar (Global DRO & Status) -->
+            <header class="topbar glass-panel-light">
+                <div class="machine-state" id="globalState">
+                    <div class="state-dot"></div>
+                    <h2 class="state-text">IDLE</h2>
+                </div>
+                
+                <div class="global-dro">
+                    <div class="dro-block">
+                        <span class="dro-title">WPos</span>
+                        <div class="dro-coords">
+                            <div class="coord"><span class="axis">X</span><span class="val" id="wpos-x">0.000</span></div>
+                            <div class="coord"><span class="axis">Y</span><span class="val" id="wpos-y">0.000</span></div>
+                            <div class="coord"><span class="axis">Z</span><span class="val" id="wpos-z">0.000</span></div>
+                        </div>
+                    </div>
+                    <div class="dro-sep"></div>
+                    <div class="dro-block mpos">
+                        <span class="dro-title">MPos</span>
+                        <div class="dro-coords">
+                            <div class="coord"><span class="axis">X</span><span class="val" id="mpos-x">0.000</span></div>
+                            <div class="coord"><span class="axis">Y</span><span class="val" id="mpos-y">0.000</span></div>
+                            <div class="coord"><span class="axis">Z</span><span class="val" id="mpos-z">0.000</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="global-controls">
+                    <button class="btn btn-outline" id="btnUnlock">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        Unlock
+                    </button>
+                    <button class="btn btn-outline" id="btnFeedHoldTop">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                        Hold
+                    </button>
+                    <button class="btn btn-solid" id="btnCycleStartTop">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Start
+                    </button>
+                    <button class="btn btn-outline alert-glow" id="btnReset">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+                        Reset
+                    </button>
+                </div>
+            </header>
+
+            <!-- View Container -->
+            <div class="view-container">
+                
+                <!-- DASHBOARD VIEW -->
+                <div class="view active-view" id="view-dashboard">
+                    <div class="dashboard-grid">
+                        <!-- Motion Control Panel -->
+                        <div class="glass-panel main-panel motion-panel">
+                            <div class="panel-header">Motion Control</div>
+                            <div class="motion-layout">
+                                <div class="d-pad-wrapper">
+                                    <div class="d-pad">
+                                        <button class="d-btn top" data-axis="Y" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                                        <button class="d-btn right" data-axis="X" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                                        <button class="d-btn bottom" data-axis="Y" data-dir="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
+                                        <button class="d-btn left" data-axis="X" data-dir="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+                                        <div class="d-center"></div>
+                                    </div>
+                                    <div class="z-pad">
+                                        <button class="d-btn z-btn" data-axis="Z" data-dir="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Z</button>
+                                        <button class="d-btn z-btn" data-axis="Z" data-dir="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Z</button>
+                                    </div>
+                                </div>
+                                <div class="motion-settings">
+                                    <div class="setting-row">
+                                        <label>Step <span class="unit">mm</span></label>
+                                        <div class="segmented-control" id="stepSelector">
+                                            <button class="seg-btn" data-val="0.1">0.1</button>
+                                            <button class="seg-btn" data-val="1">1.0</button>
+                                            <button class="seg-btn active" data-val="10">10</button>
+                                            <button class="seg-btn" data-val="100">100</button>
+                                        </div>
+                                    </div>
+                                    <div class="setting-row">
+                                        <label>Feed <span class="unit">mm/min</span></label>
+                                        <div class="slider-wrap">
+                                            <input type="range" class="gradient-slider" id="feedRateSlider" min="10" max="2000" step="10" value="500">
+                                            <span class="slider-val" id="feedRateVal">500</span>
+                                        </div>
+                                    </div>
+                                    <div class="macro-grid">
+                                        <button class="btn btn-solid" id="btnHomeAll">Home All</button>
+                                        <button class="btn btn-outline" id="btnGoZero">Go to Zero</button>
+                                        <button class="btn btn-solid" id="btnZeroAll">Zero WPos</button>
+                                        <button class="btn btn-outline" id="btnProbe">Probe Z</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Spindle Control Panel -->
+                        <div class="glass-panel main-panel spindle-panel">
+                            <div class="panel-header">Spindle & Tool</div>
+                            <div class="spindle-layout">
+                                <div class="spindle-readout">
+                                    <div class="spindle-ring" id="spindleGaugeRing"></div>
+                                    <div class="spindle-val" id="spindleStatusText">OFF</div>
+                                    <div class="spindle-lbl">RPM</div>
+                                </div>
+                                <div class="spindle-controls">
+                                    <div class="setting-row">
+                                        <label>Target</label>
+                                        <div class="slider-wrap">
+                                            <input type="range" class="gradient-slider" id="spindleSpeedSlider" min="0" max="24000" step="100" value="10000">
+                                            <span class="slider-val" id="spindleSpeedVal">10000</span>
+                                        </div>
+                                    </div>
+                                    <div class="macro-grid">
+                                        <button class="btn btn-solid" id="btnSpindleCW">Run CW</button>
+                                        <button class="btn btn-solid" id="btnSpindleCCW">Run CCW</button>
+                                        <button class="btn btn-outline alert-glow" id="btnSpindleStop" style="grid-column: span 2;">Stop Spindle</button>
+                                        <button class="btn btn-outline" id="btnCoolantToggle" style="grid-column: span 2;">Coolant (M8/M9)</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Visualizer Panel (SVG) -->
+                        <div class="glass-panel main-panel vis-panel">
+                            <div class="panel-header">Live Telemetry & Positioning</div>
+                            <div class="vis-layout">
+                                <div class="svg-container">
+                                    <div class="scene-3d">
+                                        <div class="scene-wrapper">
+                                            <div class="cnc-bed">
+                                                <div class="bed-grid"></div>
+                                                <div class="bed-origin"></div>
+                                            </div>
+                                            <!-- Gantry moves in Y -->
+                                            <div class="cnc-gantry" id="gantryY">
+                                                <!-- Carriage moves in X -->
+                                                <div class="cnc-carriage" id="carriageX">
+                                                    <!-- Spindle moves in Z -->
+                                                    <div class="cnc-spindle" id="spindleZ">
+                                                        <div class="spindle-body"></div>
+                                                        <div class="spindle-tool"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chart-container">
+                                    <div class="chart-header">
+                                        <div class="chart-legend">
+                                            <div class="legend-item"><span class="legend-dot" style="background: var(--accent);"></span> Feed Rate</div>
+                                            <div class="legend-item"><span class="legend-dot" style="background: var(--status-run);"></span> Spindle</div>
+                                        </div>
+                                    </div>
+                                    <canvas id="telemetryChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONSOLE & MACROS VIEW -->
+                <div class="view" id="view-console">
+                    <div class="console-grid">
+                        <div class="glass-panel main-panel terminal-panel">
+                            <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Terminal</span>
+                                <div style="display: flex; gap: 8px;">
+                                    <button class="btn btn-outline" id="btnClearTerminal" title="Clear" style="padding: 6px 10px; display: flex; align-items: center; gap: 6px; font-size: 12px;">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                        Clear
+                                    </button>
+                                    <button class="btn btn-outline" id="btnSaveTerminal" title="Save" style="padding: 6px 10px; display: flex; align-items: center; gap: 6px; font-size: 12px;">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                        Save
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="terminal-box" id="terminalOutput">
+                                <div class="log sys">[HS-Core] FluidNC Terminal Initialized.</div>
+                            </div>
+                            <div class="terminal-input-row">
+                                <input type="text" class="glass-input" id="gcodeInput" placeholder="Send G-Code command...">
+                                <button class="btn btn-solid" id="btnSendGcode">Send</button>
+                            </div>
+                        </div>
+                        <div class="glass-panel main-panel macro-panel">
+                            <div class="panel-header">Custom Macros</div>
+                            <div class="macro-list">
+                                <button class="btn btn-outline macro-btn">M1: Probe Tool</button>
+                                <button class="btn btn-outline macro-btn">M2: Go to Park</button>
+                                <button class="btn btn-outline macro-btn">M3: Tool Change</button>
+                                <button class="btn btn-outline macro-btn">M4: Flatten Spoilboard</button>
+                            </div>
+                            <button class="btn btn-solid mt-auto">+ Add Macro</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JOB MANAGER VIEW -->
+                <div class="view" id="view-jobs">
+                    <div class="glass-panel main-panel job-panel">
+                        <div class="panel-header">File Manager</div>
+                        <div class="storage-tabs">
+                            <button class="btn btn-outline storage-tab active" data-storage="sd">SD Card</button>
+                            <button class="btn btn-outline storage-tab" data-storage="flash">Local Flash</button>
+                        </div>
+                        <div class="job-actions-row">
+                            <button class="btn btn-solid" id="btnRefreshFiles">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                                Refresh
+                            </button>
+                            <label class="btn btn-solid" style="cursor:pointer;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                Upload File
+                                <input type="file" id="fileUploadInput" style="display:none;" accept=".nc,.gcode,.yaml,.txt,.gz,.html">
+                            </label>
+                        </div>
+                        <div class="file-table">
+                            <div class="table-header">
+                                <span class="col-name">File Name</span>
+                                <span class="col-size">Size</span>
+                                <span class="col-actions">Actions</span>
+                            </div>
+                            <div class="table-body">
+                                <div class="table-row">
+                                    <span class="col-name">bracket_v2.nc</span>
+                                    <span class="col-size">1.2 MB</span>
+                                    <span class="col-actions">
+                                        <button class="btn btn-outline btn-small btn-edit-file" data-file="bracket_v2.nc">Edit</button>
+                                        <button class="btn btn-solid btn-small">Run</button>
+                                        <button class="btn btn-outline btn-small">Del</button>
+                                    </span>
+                                </div>
+                                <div class="table-row">
+                                    <span class="col-name">engraving_logo.gcode</span>
+                                    <span class="col-size">450 KB</span>
+                                    <span class="col-actions">
+                                        <button class="btn btn-outline btn-small btn-edit-file" data-file="engraving_logo.gcode">Edit</button>
+                                        <button class="btn btn-solid btn-small">Run</button>
+                                        <button class="btn btn-outline btn-small">Del</button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="active-job-controls">
+                            <div class="job-info">
+                                <h3>Active Job: <span class="highlight">bracket_v2.nc</span></h3>
+                                <div class="progress-bar"><div class="progress-fill" style="width: 45%;"></div></div>
+                            </div>
+                            <div class="job-buttons">
+                                <button class="btn btn-outline" id="btnFeedHold">Pause (Hold)</button>
+                                        <button class="btn btn-solid" id="btnCycleStart">Resume (Start)</button>
+                                        <button class="btn btn-outline alert-glow" id="btnJobAbort">Abort Job</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                <!-- Network Manager View -->
+                <div id="view-network" class="view">
+                    <div class="panel-header">Network Manager</div>
+                    <div class="network-panel main-panel">
+                        <div class="network-tabs">
+                            <button class="btn btn-outline active" data-nettab="sta">Station (STA)</button>
+                            <button class="btn btn-outline" data-nettab="ap">Access Point (AP)</button>
+                        </div>
+                        <div class="network-form">
+                            <div class="form-group">
+                                <label>Current IP Address</label>
+                                <span class="setting-code" id="currentIpDisplay">—</span>
+                                <button class="btn btn-outline btn-small" id="btnRefreshNetInfo" style="margin-left:8px;">Refresh</button>
+                            </div>
+                            <div class="form-group">
+                                <label>WiFi Network (SSID)</label>
+                                <div class="scan-row">
+                                    <select class="glass-input" id="wifiSelect">
+                                        <option value="">Select a network...</option>
+                                    </select>
+                                    <button class="btn btn-outline" id="btnScanWifi">Scan</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" class="glass-input" id="wifiPassword" placeholder="Enter WiFi password">
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn btn-solid" id="btnSaveWifi">Save &amp; Reconnect</button>
+                                <button class="btn btn-outline alert-glow" id="btnRestartWifi">Restart WiFi</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camera View -->
+                <div id="view-camera" class="view">
+                    <div class="camera-grid">
+                        <div class="glass-panel main-panel camera-main-panel">
+                            <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center;">
+                                <span>ESP32 Camera</span>
+                                <div style="display:flex; gap:8px; align-items:center;">
+                                    <div class="status-dot disconnected" id="camStatusDot"></div>
+                                    <span id="camStatusText" style="font-size:12px; color:var(--text-secondary);">No camera</span>
+                                </div>
+                            </div>
+                            <div class="camera-feed-wrapper">
+                                <img id="cameraFeed" src="" alt="Camera Feed" style="display:none; width:100%; height:100%; object-fit:contain; border-radius:8px;">
+                                <div class="camera-placeholder" id="cameraPlaceholder">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64" style="opacity:0.3;"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                                    <p style="color:var(--text-secondary); margin-top:12px;">No camera connected</p>
+                                </div>
+                            </div>
+                            <div class="camera-controls">
+                                <button class="btn btn-outline btn-small" id="btnCamSnapshot">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                                    Snapshot
+                                </button>
+                                <button class="btn btn-outline btn-small" id="btnCamFullscreen">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                                    Fullscreen
+                                </button>
+                            </div>
+                        </div>
+                        <div class="glass-panel camera-settings-panel">
+                            <div class="panel-header">Camera Settings</div>
+                            <div class="form-group">
+                                <label>Camera IP Address</label>
+                                <div class="scan-row">
+                                    <input type="text" class="glass-input ip-input" id="camIpInput" placeholder="192.168.x.x" autocomplete="off" spellcheck="false" data-form-type="other">
+                                    <button class="btn btn-solid btn-small" id="btnConnectCam">Connect</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Stream Path</label>
+                                <input type="text" class="glass-input" id="camStreamPath" value="/stream" placeholder="/stream">
+                            </div>
+                            <div class="form-group">
+                                <label>Saved Cameras</label>
+                                <div id="savedCamerasList" class="saved-devices-list" style="margin-top:4px;"></div>
+                            </div>
+                            <div style="margin-top:8px; display:flex; gap:8px;">
+                                <button class="btn btn-outline" id="btnSaveCam" style="flex:1; font-size:12px;">💾 Save Camera</button>
+                                <button class="btn btn-outline alert-glow" id="btnDisconnectCam" style="flex:1; font-size:12px;">Disconnect</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS VIEW -->
+                <div class="view" id="view-settings">
+                    <div class="glass-panel main-panel settings-panel">
+                        <div class="panel-header">Machine Settings (GRBL)</div>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-code">$0</span>
+                                    <span class="setting-desc">Step pulse time</span>
+                                </div>
+                                <input type="text" class="glass-input small-input" value="10">
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-code">$1</span>
+                                    <span class="setting-desc">Step idle delay</span>
+                                </div>
+                                <input type="text" class="glass-input small-input" value="255">
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-code">$110</span>
+                                    <span class="setting-desc">X Max rate (mm/min)</span>
+                                </div>
+                                <input type="text" class="glass-input small-input" value="5000">
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-code">$111</span>
+                                    <span class="setting-desc">Y Max rate (mm/min)</span>
+                                </div>
+                                <input type="text" class="glass-input small-input" value="5000">
+                            </div>
+                        </div>
+                        <button class="btn btn-solid mt-auto" style="align-self: flex-end;">Save Settings</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Code Editor Modal -->
+    <div id="editorModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="editorFileName">Editing: config.yaml</h3>
+                <div class="modal-actions">
+                    <button class="btn btn-outline" id="btnCancelEdit">Cancel</button>
+                    <button class="btn btn-solid" id="btnSaveEdit">Save File</button>
+                </div>
+            </div>
+            <textarea id="fileEditorArea" class="glass-input code-editor" spellcheck="false"></textarea>
+        </div>
+    </div>
+    
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
